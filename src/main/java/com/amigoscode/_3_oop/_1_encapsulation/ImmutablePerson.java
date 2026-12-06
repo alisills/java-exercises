@@ -19,8 +19,9 @@ public final class ImmutablePerson {
     //   - name (String)
     //   - age (int)
     //   - email (String)
-
-
+    private String name;
+    private int age;
+    private String email;
     // TODO: 2 - Create a constructor that takes name, age, and email
     //   and assigns them to the fields. Since the fields are final,
     //   they can only be set here.
