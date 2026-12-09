@@ -21,30 +21,58 @@ import java.util.List;
 //   - name (String)
 //   - baseSalary (double)
 //   Create a constructor that takes both fields and assigns them.
-class Employee {
+abstract class Employee {
+    protected String name;
+    protected double baseSalary;
 
+    public Employee(String name, double baseSalary) {
+        this.name = name;
+        this.baseSalary = baseSalary;
+    }
     // TODO: 2 - Declare an abstract method: double calculatePay()
     //   Each subclass will compute pay differently.
-
+    abstract double calculatePay();
 
     // TODO: 3 - Create a concrete method: String getDetails()
     //   Return: "<name> - Pay: $<calculatePay()>"
     //   Use String.format("%.2f", calculatePay()) for formatting.
-
+    String getDetails() {
+        return name + " - Pay: $" + String.format("%.2f", calculatePay());
+    }
 }
-
 // TODO: 4 - Create a FullTimeEmployee class that extends Employee.
 //   - Constructor takes name and baseSalary, calls super(name, baseSalary)
 //   - Implement calculatePay() to simply return baseSalary
+class FullTimeEmployee extends Employee {
+    public FullTimeEmployee(String name, double baseSalary) {
+        super(name, baseSalary);
+    }
 
-
+    @Override
+    double calculatePay() {
+        return baseSalary;
+    }
+}
 // TODO: 5 - Create a ContractEmployee class that extends Employee.
 //   - Add two private fields: hourlyRate (double) and hoursWorked (int)
 //   - Constructor takes name, hourlyRate, and hoursWorked
 //     (pass name and 0.0 as baseSalary to super)
 //   - Implement calculatePay() to return hourlyRate * hoursWorked
+class ContractEmployee extends Employee {
+    private double hourlyRate;
+    private int hoursWorked;
 
-
+    public ContractEmployee(String name, double hourlyRate, int hoursWorked) {
+        super(name, 0.0);
+        this.hourlyRate = hourlyRate;
+        this.hoursWorked = hoursWorked;
+    }
+    
+    @Override
+    double calculatePay() {
+        return hourlyRate * hoursWorked;
+    }
+}
 // TODO: 6 - In the EmployeeDemo class below, complete the main method:
 //   - Create a List<Employee> with at least one FullTimeEmployee
 //     and one ContractEmployee
@@ -55,7 +83,29 @@ class Employee {
 //   Call it from main and print the result.
 
 class EmployeeDemo {
+
+    static Employee getHighestPaid(List<Employee> employees) {
+        Employee highest = employees.get(0);
+        for (Employee emp : employees) {
+            if (emp.calculatePay() > highest.calculatePay()) {
+                highest = emp;
+            }
+        }
+        return highest;
+        
+    }
+    
     public static void main(String[] args) {
         // Complete TODOs 6 and 7 here
+        List<Employee> staff = new ArrayList<>();
+        staff.add(new FullTimeEmployee("Ali", 2000.0));
+        staff.add(new ContractEmployee("Hanan", 20, 10));
+        
+        for (Employee emp : staff) {
+            IO.println(emp.getDetails());
+        }
+        
+        Employee topEarner = getHighestPaid(staff);
+        IO.println(topEarner.getDetails());
     }
 }
