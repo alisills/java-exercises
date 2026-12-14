@@ -28,16 +28,36 @@ public class ShapeCalculator {
     //   Print: "The <className> has an area of <area>"
     //   Use shape.getClass().getSimpleName() to get the class name.
     //   Use String.format("%.2f", shape.area()) for formatting.
-
+    void printShapeArea(Shape shape) {
+        IO.println("The <className> has an area of <area>");
+        shape.getClass().getSimpleName();
+        String.format("%.2f", shape.area());
+    }
 
     // TODO: 2 - Create a method: double totalArea(List<Shape> shapes)
     //   Iterate over all shapes and return the sum of their areas.
-
-
+    double totalArea(List<Shape> shapes) {
+        double shapeArea = 0;
+        for (Shape shape : shapes) {
+            shapeArea += shape.area();
+        }
+        return shapeArea;
+    }
     // TODO: 3 - Create a method: Shape largestShape(List<Shape> shapes)
     //   Return the shape with the largest area.
     //   If the list is empty, return null.
-
+    Shape largestShape(List<Shape> shapes) {
+        Shape largestShape = null;
+        for (Shape shape : shapes) {
+            if (largestShape == null) {
+                largestShape = shape;
+            }
+            if (shape.area() > largestShape.area()) {
+                largestShape = shape;
+            }
+        }
+        return largestShape;
+    }
 
     // TODO: 4 - Create a method: String describeShape(Shape shape)
     //   Use instanceof with pattern matching (Java 16+) to return
@@ -46,13 +66,25 @@ public class ShapeCalculator {
     //     (just return "Circle detected with area: " + c.area())
     //   - If shape is a Rectangle r: return "Rectangle detected with area: " + r.area()
     //   - Otherwise: return "Unknown shape with area: " + shape.area()
-
+    public String describeShape(Shape shape) {
+        if (shape instanceof Circle c) {
+            return "Circle detected with area: " + c.area();
+        } else if (shape instanceof Rectangle r) {
+            return "Rectangle detected with area: " + r.area();
+        } else {
+            return "Unknown shape with area: " + shape.area();
+        }
+    }
 
     // TODO: 5 - Create a method: String formatSummary(List<Shape> shapes)
     //   Return a formatted summary string like:
     //   "Summary: <N> shapes, total area: <totalArea>, largest area: <largestArea>"
     //   Use the totalArea() and largestShape() methods you already wrote.
-
+    public String formatSummary(List<Shape> shapes) {
+        Shape shape = largestShape(shapes);
+        return "Summary: " + shapes.size() + " " +
+                "shapes, total area: " + totalArea(shapes) + ", largest area: " + largestShape(shapes).area();
+    }
 
     // TODO: 6 - In main, create a List<Shape> with at least two Circles
     //   and two Rectangles. Call all the methods above and print results.
@@ -61,5 +93,16 @@ public class ShapeCalculator {
 
     public static void main(String[] args) {
         // Complete TODO 6 here.
+        Circle circleOne = new Circle(3.0);
+        Circle circleTwo = new Circle(4.0);
+        
+        Rectangle rectangleOne = new Rectangle(8.0, 5.0);
+        Rectangle rectangleTwo = new Rectangle(3.0, 7.0);
+        
+        List<Shape> shapes = List.of(circleOne, circleTwo, rectangleOne, rectangleTwo);
+        
+        ShapeCalculator shapeCalculator = new ShapeCalculator();
+        
+        IO.println(shapeCalculator.totalArea(shapes));
     }
 }
